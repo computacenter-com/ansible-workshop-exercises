@@ -1,0 +1,7 @@
+---
+- name: Output facts within a playbook
+  hosts: all
+  tasks:
+    - name: Output info about memory usage
+      ansible.builtin.debug:
+        msg: The host {{ ansible_facts['fqdn'] }} has {{ ansible_facts.memfree_mb }} MB RAM left from a total of {{ ansible_facts.memtotal_mb }} MB.
