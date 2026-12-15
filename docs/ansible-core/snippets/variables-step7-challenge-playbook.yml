@@ -1,7 +1,8 @@
 ---
-- name: Capture and output facts
-  hosts: node1
-  gather_facts: false
+- name: Challenge lab - Facts usage
+  hosts: localhost
+  connection: local
+  gather_facts: true
   tasks:
     - name: Collect only specific facts, this task can be removed when enabling 'gather_facts' again.
       ansible.builtin.setup:
@@ -10,4 +11,4 @@
 
     - name: Output variable content
       ansible.builtin.debug:
-        msg: "{{ ansible_os_family }}"
+        msg: "{{ ansible_facts.hostname }}"

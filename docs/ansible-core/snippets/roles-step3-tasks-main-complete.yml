@@ -12,14 +12,14 @@
 
 - name: Ensure vhost directory is present
   ansible.builtin.file:
-    path: "/var/www/vhosts/{{ ansible_hostname }}"
+    path: "/var/www/vhosts/{{ ansible_facts.hostname }}"
     state: directory
     mode: "0755"
 
 - name: Deliver html content
   ansible.builtin.copy:
     src: web.html
-    dest: "/var/www/vhosts/{{ ansible_hostname }}/index.html"
+    dest: "/var/www/vhosts/{{ ansible_facts.hostname }}/index.html"
     mode: "0644"
 
 - name: Deploy vhost template

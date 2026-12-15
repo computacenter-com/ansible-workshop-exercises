@@ -168,6 +168,9 @@ To get an idea what facts Ansible collects by default, on your control node as y
 
 This might be a bit too much, you can use filters to limit the output to certain facts, the expression is shell-style wildcard within your playbook. Create a playbook labeled `setup_filter.yml` as shown below. In this example, we filter to get the `eth0` facts as well as memory details of `node1`.
 
+!!! tip inline end
+    The `ansible.builtin.debug` module is useful for debugging variables or expressions, but can also be used to output some helpful messages for the user of your playbook.
+
 ```yaml
 --8<-- "variables-step5-setup-filter-playbook.yml"
 ```
@@ -186,46 +189,18 @@ Run the playbook:
     [student@ansible-1 ansible_files]$ ansible-navigator run setup_filter.yml -m stdout
     ```
 
-### Step 6 - Challenge Lab: Facts
-
-* Try to find and print the OS **family** (RedHat) of your managed hosts using a playbook, it should output only this single fact.
-
-!!! tip
-    Use an *ad-hoc* command to output all facts, maybe even filter the output by using `grep` to find the appropriate fact.
-
-??? success "Solution"
-
-    ```console
-    $ ansible node1 -m setup | grep family
-        "ansible_os_family": "RedHat",
-    ```
-
-    ```yaml
-    --8<-- "variables-step6-challenge-playbook.yml"
-    ```
-
-    Run the playbook:
-
-    ``` { .ansible-output .no-copy }
-    [student@ansible-1 ansible_files]$ ansible-playbook setup_filter.yml
-    ```
-
-    Optionally, run the playbook with the *ansible-navigator*:
-
-    ``` { .ansible-output .no-copy }
-    [student@ansible-1 ansible_files]$ ansible-navigator run setup_filter.yml -m stdout
-    ```
-
-### Step 7 - Using Facts in Playbooks
+### Step 6 - Output specific facts
 
 Facts can be used in a Playbook like variables, using the proper naming, of course. Create this Playbook as `facts.yml` in the `~/ansible_files/` directory:
 
 ```yaml
---8<-- "variables-step7-facts-playbook.yml"
+--8<-- "variables-step6-facts-playbook.yml"
 ```
 
-!!! tip
-    The "debug" module is handy for e.g. debugging variables or expressions.
+??? info "The debug task uses two different notations to access a lower level dictionary key from `ansible_facts`!"
+    The first expression is using the *bracket notation* (`ansible_facts['fqdn']`), the second and third expression are using the *dot notation* (`ansible_facts.memfree_mb`).  
+    **This is just an example, use either one of the notations and stick to it.**  
+    While the *dot notation* is easier to read, the *bracket notation* can make use of variables inside (e.g. `ansible_facts[fact_key]`).
 
 Execute it to see how the facts are printed:
 
@@ -253,16 +228,16 @@ ok: [ansible-1]
 
 TASK [Prints Ansible facts] ****************************************************************************************
 ok: [ansible-1] => {
-    "msg": "From a total of 7937 MB the server ansible-1 has 2856 MB RAM left."
+    "msg": "The host ansible-1 has 2856 MB RAM left from a total of 7937 MB."
 }
 ok: [node1] => {
-    "msg": "From a total of 7937 MB the server node1 has 3152 MB RAM left."
+    "msg": "The host node1 has 3152 MB RAM left from a total of 7937 MB."
 }
 ok: [node2] => {
-    "msg": "From a total of 7937 MB the server node2 has 3138 MB RAM left."
+    "msg": "The host node2 has 3138 MB RAM left from a total of 7937 MB."
 }
 ok: [node3] => {
-    "msg": "From a total of 7937 MB the server node3 has 3247 MB RAM left."
+    "msg": "The host node3 has 3247 MB RAM left from a total of 7937 MB."
 }
 
 PLAY RECAP *********************************************************************************************************
@@ -271,3 +246,41 @@ node1                      : ok=2    changed=0    unreachable=0    failed=0    s
 node2                      : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0  
 node3                      : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0  
 ```
+
+### Step 7 - Challenge Lab: Facts
+
+* Try to find and print the OS **family** (RedHat) of your managed hosts using a playbook, it should output only this single fact.
+
+!!! tip
+    Use an *ad-hoc* command to output all facts, maybe even filter the output by using `grep` to find the appropriate fact.  
+    Afterwards, create the following playbook and add the missing task:
+
+    ``` { .yaml }
+    - name: Challenge lab - Facts usage
+      hosts: web
+      tasks:
+        # Add a task here using the debug module which prints the OS family
+    ```
+
+??? success "Solution"
+
+    ```console
+    $ ansible node1 -m setup | grep family
+        "ansible_os_family": "RedHat",
+    ```
+
+    ```yaml
+    --8<-- "variables-step7-challenge-playbook.yml"
+    ```
+
+    Run the playbook:
+
+    ``` { .ansible-output .no-copy }
+    [student@ansible-1 ansible_files]$ ansible-playbook setup_filter.yml
+    ```
+
+    Optionally, run the playbook with the *ansible-navigator*:
+
+    ``` { .ansible-output .no-copy }
+    [student@ansible-1 ansible_files]$ ansible-navigator run setup_filter.yml -m stdout
+    ```
