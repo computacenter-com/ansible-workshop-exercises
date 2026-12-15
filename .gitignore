@@ -2,7 +2,7 @@
 .ansible/
 # Development Python VE
 ve-docs-dev/
-# Build folder when running 'mkdocs build'
+# Build folder when running 'zenscial build'
 site/
 # Assets downloaded by privacy plugin
 .cache/
