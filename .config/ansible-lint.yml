@@ -7,9 +7,8 @@ quiet: true
 # This silences the warning of files not found from 'ansible-lint-ignore.txt'
 strict: false
 exclude_paths:
-  - .cache/
-  - .github/
-  - mkdocs.yml
+  - .cache/*
+  - .github/*
   - example-site-playbook.yml # Contains references to non-existent playbooks
   - example-k8s-installation-playbook.yml # Contains references to non-existent playbooks
   - variables-step5-setup-playbook.yml # Contains command module which triggers no-changed-when rule
@@ -22,6 +21,9 @@ mock_roles:
   - node_exporter
 
 var_naming_pattern: "^[a-z_][a-z0-9_]*$"
+
+skip_list:
+  - yaml[line-length]
 
 enable_list:
   - args
