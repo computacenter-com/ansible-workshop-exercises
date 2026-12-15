@@ -3,7 +3,7 @@
 To further enhance your Ansible skills, let's deploy the monitoring tool *Grafana* to one of the nodes in the demo environment.
 
 <figure markdown>
-  ![Grafana Logo](grafana-logo.png){ loading=lazy }
+  ![Grafana Logo](images/grafana-logo.png){ loading=lazy }
   <figcaption></figcaption>
 </figure>
 
@@ -123,9 +123,9 @@ This is how it would look, on the left in the default **dark** theme, the right 
 
 <div class="grid" markdown>
 
-![Grafana with black background](grafana-dark-background.png){ loading=lazy }
+![Grafana with black background](images/grafana-dark-background.png){ loading=lazy }
 
-![Grafana with white background](grafana-light-background.png){ loading=lazy }
+![Grafana with white background](images/grafana-light-background.png){ loading=lazy }
 
 </div>
 
